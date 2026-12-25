@@ -68,25 +68,25 @@ export function ScrapbookNavbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-nowrap items-center justify-between gap-2 px-3 py-1 sm:px-6 sm:py-1.5">
         <a
           href="#top"
-          className="inline-flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-tight text-espresso transition-opacity hover:opacity-80 sm:text-xl"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap font-display text-base font-semibold tracking-tight text-espresso transition-opacity hover:opacity-80 sm:gap-2 sm:text-xl"
         >
-          <DoodleHeart className="h-4 w-4 text-cocoa" />
+          <DoodleHeart className="h-3.5 w-3.5 text-cocoa sm:h-4 sm:w-4" />
           <span>Memories</span>
         </a>
 
-        <nav aria-label="Navigasi bagian halaman">
-          <ul className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Navigasi bagian halaman" className="min-w-0">
+          <ul className="flex flex-nowrap items-center gap-0.5 sm:gap-2">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <li key={item.href}>
+                <li key={item.href} className="shrink-0">
                   <a
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-xs px-2.5 text-sm transition-colors sm:px-3.5 ${
+                    className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-xs px-2 text-xs transition-colors sm:px-3.5 sm:text-sm ${
                       isActive
                         ? "border-b-2 border-cocoa bg-blush/85 font-semibold text-espresso"
                         : "border-b-2 border-transparent font-medium text-ink hover:bg-paper-strip/80"

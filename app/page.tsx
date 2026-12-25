@@ -36,29 +36,29 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <section
           aria-labelledby="hero-title"
-          className="relative overflow-x-clip pt-20 sm:pt-24 lg:pt-26"
+          className="relative overflow-x-clip pt-16 sm:pt-24 lg:pt-26"
         >
           {/* Corner torn pink scrap + paper clip (top-left) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 z-0 w-44 sm:w-64"
+            className="pointer-events-none absolute top-0 left-0 z-0 w-32 sm:w-64"
           >
             <ScrapbookParallax speed={-0.04}>
               <div className="relative">
                 <TornCornerPink className="h-auto w-full" />
-                <PaperClip className="absolute top-3 left-5 h-12 w-6 -rotate-12 sm:top-5 sm:left-8 sm:h-16 sm:w-8" />
+                <PaperClip className="absolute top-2 left-3.5 h-10 w-5 -rotate-12 sm:top-5 sm:left-8 sm:h-16 sm:w-8" />
               </div>
             </ScrapbookParallax>
           </div>
 
           {/* Hand-drawn sparkle and tiny heart accents framing MEMORIES */}
-          <DoodleSparkle className="pointer-events-none absolute top-36 left-4 z-10 hidden sm:block lg:left-[max(2rem,calc(50%-30rem))]" />
+          <DoodleSparkle className="pointer-events-none absolute top-28 left-2 z-10 h-6 w-6 sm:top-36 sm:left-4 sm:h-9 sm:w-9 lg:left-[max(2rem,calc(50%-30rem))]" />
           <DoodleHeart className="pointer-events-none absolute top-16 right-[32%] z-10 hidden h-5 w-5 -rotate-6 text-espresso sm:block" />
 
           {/* Dried Gypsophila paniculata photo from Neuchatel Herbarium (Wikimedia Commons, CC BY-SA 3.0). */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-12 right-1 z-10 hidden w-36 rotate-[-22deg] select-none sm:block lg:top-14 lg:right-[max(1rem,calc(50%-32rem))] lg:w-44"
+            className="pointer-events-none absolute top-14 -right-2 z-10 w-24 rotate-[-20deg] select-none sm:top-12 sm:right-1 sm:w-36 sm:rotate-[-22deg] lg:top-14 lg:right-[max(1rem,calc(50%-32rem))] lg:w-44"
           >
             <ScrapbookParallax speed={0.07}>
               <div className="relative">
@@ -67,12 +67,12 @@ export default function Home() {
                   alt=""
                   width={375}
                   height={640}
-                  sizes="(max-width: 1024px) 144px, 176px"
+                  sizes="(max-width: 640px) 96px, (max-width: 1024px) 144px, 176px"
                   className="h-auto w-full opacity-95 drop-shadow-[0_4px_10px_rgba(62,53,47,0.16)]"
                 />
                 <WashiTape
                   variant="plain"
-                  className="absolute bottom-[18%] left-1/2 h-6 w-20 -translate-x-1/2 rotate-[26deg]"
+                  className="absolute bottom-[18%] left-1/2 h-4 w-14 -translate-x-1/2 rotate-[26deg] sm:h-6 sm:w-20"
                 />
               </div>
             </ScrapbookParallax>
@@ -105,7 +105,7 @@ export default function Home() {
         <section
           id="timeline"
           aria-label="Timeline kenangan bulanan"
-          className="mx-auto max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20 lg:py-24"
+          className="mx-auto max-w-5xl scroll-mt-20 px-4 py-10 sm:px-6 sm:py-20 lg:py-24"
         >
           <MemoryTimeline memories={MEMORIES} />
         </section>
@@ -113,11 +113,11 @@ export default function Home() {
         <section
           id="letter"
           aria-label="Surat kecil"
-          className="scroll-mt-20 overflow-x-clip px-4 pt-6 pb-16 sm:px-6 sm:pt-8 sm:pb-24"
+          className="scroll-mt-20 overflow-x-clip px-4 pt-4 pb-12 sm:px-6 sm:pt-8 sm:pb-24"
         >
           <div
             aria-hidden="true"
-            className="mx-auto mb-12 flex max-w-3xl items-center gap-4 sm:mb-16"
+            className="mx-auto mb-8 flex max-w-3xl items-center gap-4 sm:mb-16"
           >
             <span className="h-px flex-1 border-t border-dashed border-cocoa/35" />
             <DoodleHeart className="h-5 w-5 text-rose-muted" />

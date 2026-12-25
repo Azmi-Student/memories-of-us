@@ -67,38 +67,40 @@ export function MemoryTimeline({ memories }: MemoryTimelineProps) {
               </h2>
               <DoodleSparkle className="h-7 w-7 -rotate-6 text-cocoa/80" />
             </div>
-            <p className="mt-2 text-base leading-relaxed text-taupe-deep">
-              Pilih bulan untuk menyaring momen, atau klik foto polaroid untuk
+            <p className="mt-2 text-sm leading-relaxed text-taupe-deep sm:text-base">
+              Pilih bulan untuk menyaring momen, atau ketuk foto polaroid untuk
               membaca cerita lengkapnya.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 sm:justify-end">
             <span className="text-sm font-medium text-taupe-deep">Urutan:</span>
-            <button
-              type="button"
-              aria-pressed={sortOrder === "oldest"}
-              onClick={() => setSortOrder("oldest")}
-              className={`min-h-11 rounded-sm px-3.5 text-sm font-semibold transition-colors ${
-                sortOrder === "oldest"
-                  ? "bg-cocoa text-paper"
-                  : "border border-sand-border bg-paper text-ink hover:bg-blush"
-              }`}
-            >
-              Terlama
-            </button>
-            <button
-              type="button"
-              aria-pressed={sortOrder === "newest"}
-              onClick={() => setSortOrder("newest")}
-              className={`min-h-11 rounded-sm px-3.5 text-sm font-semibold transition-colors ${
-                sortOrder === "newest"
-                  ? "bg-cocoa text-paper"
-                  : "border border-sand-border bg-paper text-ink hover:bg-blush"
-              }`}
-            >
-              Terbaru
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={sortOrder === "oldest"}
+                onClick={() => setSortOrder("oldest")}
+                className={`min-h-11 rounded-sm px-3.5 text-sm font-semibold transition-colors ${
+                  sortOrder === "oldest"
+                    ? "bg-cocoa text-paper"
+                    : "border border-sand-border bg-paper text-ink hover:bg-blush"
+                }`}
+              >
+                Terlama
+              </button>
+              <button
+                type="button"
+                aria-pressed={sortOrder === "newest"}
+                onClick={() => setSortOrder("newest")}
+                className={`min-h-11 rounded-sm px-3.5 text-sm font-semibold transition-colors ${
+                  sortOrder === "newest"
+                    ? "bg-cocoa text-paper"
+                    : "border border-sand-border bg-paper text-ink hover:bg-blush"
+                }`}
+              >
+                Terbaru
+              </button>
+            </div>
           </div>
         </div>
 
@@ -106,13 +108,13 @@ export function MemoryTimeline({ memories }: MemoryTimelineProps) {
           <div
             role="group"
             aria-label="Filter kenangan berdasarkan bulan"
-            className="mt-6 flex flex-wrap gap-2"
+            className="no-scrollbar -mx-4 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0"
           >
             <button
               type="button"
               aria-pressed={selectedMonth === "all"}
               onClick={() => setSelectedMonth("all")}
-              className={`min-h-11 rounded-sm px-4 text-sm font-semibold transition-colors ${
+              className={`min-h-11 shrink-0 whitespace-nowrap rounded-sm px-4 text-sm font-semibold transition-colors ${
                 selectedMonth === "all"
                   ? "bg-cocoa text-paper"
                   : "border border-sand-border bg-paper text-ink hover:bg-blush"
@@ -128,7 +130,7 @@ export function MemoryTimeline({ memories }: MemoryTimelineProps) {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedMonth(month)}
-                  className={`min-h-11 rounded-sm px-4 text-sm font-semibold transition-colors ${
+                  className={`min-h-11 shrink-0 whitespace-nowrap rounded-sm px-4 text-sm font-semibold transition-colors ${
                     isActive
                       ? "bg-cocoa text-paper"
                       : "border border-sand-border bg-paper text-ink hover:bg-blush"
@@ -166,13 +168,14 @@ export function MemoryTimeline({ memories }: MemoryTimelineProps) {
         <div
           key={`${selectedMonth}-${sortOrder}`}
           style={{ animationDuration: "320ms" }}
-          className="animate-paper-settle mt-10 grid grid-cols-1 gap-9 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10"
+          className="animate-paper-settle mt-8 grid grid-cols-1 gap-8 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10"
         >
           {visibleMemories.map((item, index) => (
             <ScrollReveal
               key={item.id}
               variant="polaroid-drop"
               delayMs={Math.min(index * 80, 320)}
+              className="mx-auto w-full max-w-[20.5rem] sm:max-w-none"
             >
               <PolaroidCard
                 imageUrl={item.imageUrl}

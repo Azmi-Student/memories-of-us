@@ -20,7 +20,7 @@ export function StickyNote({
   return (
     <div
       id={id}
-      className={`relative mx-auto w-full max-w-[14.5rem] scroll-mt-24 -rotate-2 drop-shadow-[0_10px_18px_rgba(62,53,47,0.13)] transition-[transform,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:rotate-0 hover:drop-shadow-[0_14px_24px_rgba(62,53,47,0.17)] ${className}`}
+      className={`relative mx-auto w-full max-w-[16.5rem] scroll-mt-20 -rotate-2 drop-shadow-[0_10px_18px_rgba(62,53,47,0.13)] transition-[transform,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:rotate-0 hover:drop-shadow-[0_14px_24px_rgba(62,53,47,0.17)] sm:max-w-[14.5rem] sm:scroll-mt-24 ${className}`}
     >
       {/* Keep tape and clip outside the clip-path container so they are not cropped. */}
       <span className="pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 rotate-2">
