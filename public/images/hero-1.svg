@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Placeholder Hero Photo 1">
+  <rect width="800" height="1000" fill="#EFE4D6"/>
+  <rect x="44" y="44" width="712" height="912" fill="none" stroke="#C7B6A6" stroke-width="2" stroke-dasharray="10 10"/>
+  <circle cx="400" cy="405" r="96" fill="#E3D2BF"/>
+  <path d="M352 438 L392 384 L424 422 L448 394 L478 438 Z" fill="#B59E8C"/>
+  <circle cx="436" cy="366" r="14" fill="#FAF6F0"/>
+  <text x="400" y="562" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#3E352F">Hero Photo 1</text>
+  <text x="400" y="610" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#65574D">Placeholder (4:5)</text>
+  <text x="400" y="652" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#65574D">Ganti di public/images/hero-1.svg</text>
+</svg>
