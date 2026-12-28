@@ -1,27 +1,33 @@
 import Image from "next/image";
 import {
   ANNIVERSARY_DATE,
+  FIRST_BOUQUET,
   HERO_NOTE,
   HERO_PHOTOS,
+  JOURNAL_EXTRA_PHOTOS,
   LITTLE_THINGS,
   LOVE_LETTER,
   MEMORIES,
   SOUNDTRACK,
+  TICKET_PHOTOS,
 } from "@/data/memories";
 import { BackgroundAudio } from "@/components/BackgroundAudio";
+import { ClickPetalEffect } from "@/components/ClickPetalEffect";
 import { DaysCounter } from "@/components/DaysCounter";
+import { FirstBouquet } from "@/components/FirstBouquet";
 import { HeroCollage } from "@/components/HeroCollage";
+import { HeroPetals } from "@/components/HeroPetals";
+import { IntroBumper } from "@/components/IntroBumper";
+import { JournalSpread } from "@/components/JournalSpread";
 import { LoveLetter } from "@/components/LoveLetter";
 import { MemoryTimeline } from "@/components/MemoryTimeline";
-import { ScrapbookNavbar } from "@/components/ScrapbookNavbar";
 import { ScrapbookParallax } from "@/components/ScrapbookParallax";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { formatPolaroidDate } from "@/lib/dateUtils";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
-  DoodleHeart,
-  DoodleSparkle,
-  HeroBottomTornLayers,
-  PaperClip,
-  TornCornerPink,
-  WashiTape,
+  SmallSpark,
+  TornWaveDivider,
 } from "@/components/icons/ScrapbookDecorations";
 
 export default function Home() {
@@ -31,117 +37,177 @@ export default function Home() {
         Langsung ke konten utama
       </a>
 
-      <ScrapbookNavbar />
+      <ScrollProgressBar />
+      <ClickPetalEffect />
+      <IntroBumper anniversaryDate={ANNIVERSARY_DATE} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        {/* Centered warm scrapbook hero with 9-piece puzzle collage */}
         <section
           aria-labelledby="hero-title"
-          className="relative overflow-x-clip pt-16 sm:pt-24 lg:pt-26"
+          className="relative mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20"
         >
-          {/* Corner torn pink scrap + paper clip (top-left) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 z-0 w-32 sm:w-64"
-          >
-            <ScrapbookParallax speed={-0.04}>
-              <div className="relative">
-                <TornCornerPink className="h-auto w-full" />
-                <PaperClip className="absolute top-2 left-3.5 h-10 w-5 -rotate-12 sm:top-5 sm:left-8 sm:h-16 sm:w-8" />
-              </div>
-            </ScrapbookParallax>
-          </div>
+          <HeroPetals />
 
-          {/* Hand-drawn sparkle and tiny heart accents framing MEMORIES */}
-          <DoodleSparkle className="pointer-events-none absolute top-28 left-2 z-10 h-6 w-6 sm:top-36 sm:left-4 sm:h-9 sm:w-9 lg:left-[max(2rem,calc(50%-30rem))]" />
-          <DoodleHeart className="pointer-events-none absolute top-16 right-[32%] z-10 hidden h-5 w-5 -rotate-6 text-espresso sm:block" />
-
-          {/* Dried Gypsophila paniculata photo from Neuchatel Herbarium (Wikimedia Commons, CC BY-SA 3.0). */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-14 -right-2 z-10 w-24 rotate-[-20deg] select-none sm:top-12 sm:right-1 sm:w-36 sm:rotate-[-22deg] lg:top-14 lg:right-[max(1rem,calc(50%-32rem))] lg:w-44"
-          >
-            <ScrapbookParallax speed={0.07}>
-              <div className="relative">
-                <Image
-                  src="/images/decor/dried-flower-top-rgba.png"
-                  alt=""
-                  width={375}
-                  height={640}
-                  sizes="(max-width: 640px) 96px, (max-width: 1024px) 144px, 176px"
-                  className="h-auto w-full opacity-95 drop-shadow-[0_4px_10px_rgba(62,53,47,0.16)]"
-                />
-                <WashiTape
-                  variant="plain"
-                  className="absolute bottom-[18%] left-1/2 h-4 w-14 -translate-x-1/2 rotate-[26deg] sm:h-6 sm:w-20"
-                />
-              </div>
-            </ScrapbookParallax>
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <h1
-                id="hero-title"
-                className="font-display text-[clamp(3.1rem,9vw,5.4rem)] font-medium uppercase leading-[0.98] tracking-[0.06em] text-espresso"
-              >
-                Memories
-              </h1>
-              <DaysCounter anniversaryDate={ANNIVERSARY_DATE} variant="hero" />
-            </div>
-
-            <div className="mt-8 sm:mt-10">
-              <HeroCollage
-                photos={HERO_PHOTOS}
-                note={HERO_NOTE}
-                littleThings={LITTLE_THINGS}
-                anniversaryDate={ANNIVERSARY_DATE}
-              />
+          <div className="relative z-10 flex flex-col items-center gap-3 text-center">
+            <h1
+              id="hero-title"
+              style={{ animationDelay: "40ms" }}
+              className="animate-paper-settle font-display text-[clamp(2.8rem,8.5vw,5rem)] font-semibold leading-[1.02] tracking-tight text-ink"
+            >
+              Memories of Us
+            </h1>
+            <div
+              style={{ animationDelay: "140ms" }}
+              className="animate-paper-settle"
+            >
+              <DaysCounter anniversaryDate={ANNIVERSARY_DATE} />
             </div>
           </div>
 
-          <HeroBottomTornLayers />
+          <div className="relative z-10 mt-6 sm:mt-8">
+            <HeroCollage photos={HERO_PHOTOS} note={HERO_NOTE} />
+          </div>
         </section>
 
+        {/* Open hardcover scrapbook journal spread framed by wavy torn paper */}
+        <div className="relative w-full">
+          <TornWaveDivider
+            variant="a"
+            sheetColor="#EFE8DA"
+            className="-mb-px h-9 sm:h-12"
+          />
+          <section
+            id="little-things"
+            aria-label="5 kata dan 1 kalimat untuk kita"
+            className="relative scroll-mt-8 bg-[#EFE8DA] px-4 py-10 sm:px-6 sm:py-16"
+          >
+            <div className="relative z-10 mx-auto max-w-4xl">
+              <ScrollReveal variant="paper-rise">
+                <JournalSpread
+                  title="5 Kata, 1 Kalimat:"
+                  items={LITTLE_THINGS}
+                  anniversaryDate={ANNIVERSARY_DATE}
+                  location={HERO_NOTE.location}
+                  photos={TICKET_PHOTOS}
+                  extraPhotos={JOURNAL_EXTRA_PHOTOS}
+                />
+              </ScrollReveal>
+            </div>
+          </section>
+          <TornWaveDivider
+            variant="b"
+            flip
+            sheetColor="#EFE8DA"
+            className="-mt-px h-9 sm:h-12"
+          />
+        </div>
+
+        {/* Asymmetric editorial memory collage */}
         <section
           id="timeline"
-          aria-label="Timeline kenangan bulanan"
-          className="mx-auto max-w-5xl scroll-mt-20 px-4 py-10 sm:px-6 sm:py-20 lg:py-24"
+          aria-label="Linimasa kenangan bulanan"
+          className="relative mx-auto max-w-5xl scroll-mt-8 px-4 py-12 sm:px-6 sm:py-20 lg:py-24"
         >
+          <ScrapbookParallax
+            speed={0.03}
+            className="pointer-events-none absolute -top-2 right-2 z-0 sm:top-3 sm:right-6 xl:top-10 xl:right-2"
+          >
+            <Image
+              src="/images/decor/sunflower-pipecleaner-v1.webp"
+              alt=""
+              width={520}
+              height={518}
+              unoptimized
+              aria-hidden="true"
+              draggable={false}
+              className="animate-flower-sway pointer-events-auto flower-bloom-hover botanical-shadow h-auto w-16 rotate-[6deg] select-none sm:w-20 xl:w-28"
+            />
+          </ScrapbookParallax>
+
           <MemoryTimeline memories={MEMORIES} />
         </section>
 
+        {/* First bouquet keepsake section framed by wavy torn paper */}
+        <div className="relative w-full">
+          <TornWaveDivider
+            variant="c"
+            sheetColor="#EFE8DA"
+            className="-mb-px h-9 sm:h-12"
+          />
+          <section
+            id="first-bouquet"
+            aria-label="Bunga pertama untukmu"
+            className="relative scroll-mt-8 bg-[#EFE8DA] px-4 py-12 sm:px-6 sm:py-20"
+          >
+            <FirstBouquet data={FIRST_BOUQUET} />
+          </section>
+          <TornWaveDivider
+            variant="d"
+            flip
+            sheetColor="#EFE8DA"
+            className="-mt-px h-9 sm:h-12"
+          />
+        </div>
+
+        {/* Lined torn-edge stationery letter framed by tucked flowers */}
         <section
           id="letter"
           aria-label="Surat kecil"
-          className="scroll-mt-20 overflow-x-clip px-4 pt-4 pb-12 sm:px-6 sm:pt-8 sm:pb-24"
+          className="relative scroll-mt-8 overflow-x-clip px-4 pt-12 pb-28 sm:px-6 sm:pt-16 sm:pb-24"
         >
+          <HeroPetals variant="letter" />
+          <div className="relative z-10">
+            <LoveLetter
+              letter={LOVE_LETTER}
+              anniversaryDate={ANNIVERSARY_DATE}
+            />
+          </div>
+
+          {/* Compact potted flower pair visible on mobile & tablet below the letter */}
           <div
             aria-hidden="true"
-            className="mx-auto mb-8 flex max-w-3xl items-center gap-4 sm:mb-16"
+            className="pointer-events-none mt-10 flex items-end justify-center gap-6 lg:hidden"
           >
-            <span className="h-px flex-1 border-t border-dashed border-cocoa/35" />
-            <DoodleHeart className="h-5 w-5 text-rose-muted" />
-            <span className="h-px flex-1 border-t border-dashed border-cocoa/35" />
+            <Image
+              src="/images/decor/sunflower-pipecleaner-v1.webp"
+              alt=""
+              width={520}
+              height={518}
+              unoptimized
+              aria-hidden="true"
+              draggable={false}
+              className="animate-flower-sway pointer-events-auto flower-bloom-hover botanical-shadow h-auto w-18 -rotate-3 select-none"
+            />
+            <Image
+              src="/images/decor/pink-pipecleaner-pot-v1.webp"
+              alt=""
+              width={431}
+              height={520}
+              unoptimized
+              aria-hidden="true"
+              draggable={false}
+              className="animate-flower-sway-alt pointer-events-auto flower-bloom-hover botanical-shadow h-auto w-18 rotate-3 select-none"
+            />
           </div>
-          <LoveLetter letter={LOVE_LETTER} anniversaryDate={ANNIVERSARY_DATE} />
+
+          <ScrollReveal variant="paper-rise" delayMs={120}>
+            <footer className="relative z-10 mt-14 flex flex-col items-center text-center sm:mt-16">
+              <div
+                aria-hidden="true"
+                className="flex items-center justify-center gap-3"
+              >
+                <span className="h-px w-10 bg-caramel/25 sm:w-14" />
+                <SmallSpark className="animate-spark-twinkle h-3.5 w-3.5 text-caramel/65" />
+                <span className="h-px w-10 bg-caramel/25 sm:w-14" />
+              </div>
+              <p className="mt-3 font-handwriting text-xl tracking-wide text-memo-muted sm:text-2xl">
+                {formatPolaroidDate(ANNIVERSARY_DATE)} &middot; dan seterusnya
+              </p>
+            </footer>
+          </ScrollReveal>
         </section>
       </main>
-
-      <footer className="border-t border-sand-border bg-paper-strip/65 px-4 pt-12 pb-24 text-center sm:px-6 sm:pb-16">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
-          <DoodleHeart className="h-5 w-5 text-cocoa" />
-          <p className="font-display text-xl font-medium text-espresso">
-            Disimpan untuk dibaca ulang di bulan-bulan berikutnya.
-          </p>
-          <DaysCounter anniversaryDate={ANNIVERSARY_DATE} variant="footer" />
-          <a
-            href="#top"
-            className="mt-2 inline-flex min-h-11 items-center rounded-xs border border-sand-border bg-paper px-4 text-sm font-medium text-ink shadow-[0_2px_6px_rgba(62,53,47,0.06)] transition-colors hover:bg-blush/60"
-          >
-            Kembali ke atas
-          </a>
-        </div>
-      </footer>
 
       <BackgroundAudio soundtrack={SOUNDTRACK} />
     </div>

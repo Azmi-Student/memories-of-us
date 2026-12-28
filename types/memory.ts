@@ -21,30 +21,52 @@ export interface HeroPhoto {
 export interface HeroNoteData {
   quote: string;
   location: string;
-  marginNote: string;
 }
+
+export interface TicketPhoto {
+  id: string;
+  imageUrl: string;
+  alt: string;
+  caption: string;
+}
+
+export type JournalPhoto = TicketPhoto;
 
 export interface MemoryItem {
   id: string;
-  month: number;
+  month?: number;
   title: string;
-  caption: string;
+  caption?: string;
   date: string;
-  location: string;
+  location?: string;
   imageUrl: string;
   alt: string;
-  story: string;
-  rotation: PolaroidRotation;
+  story?: string;
+  rotation?: PolaroidRotation;
   decoration?: PolaroidDecoration;
+  width?: number;
+  height?: number;
+  featuredSlot?: 0 | 1 | 2 | 3 | 4 | 5;
 }
 
 export interface LoveLetterData {
   title: string;
   updatedAt: string;
   salutation: string;
+  salutationPrefix?: string;
+  petNames?: string[];
   paragraphs: string[];
   closing: string;
   signature: string;
+}
+
+export interface FirstBouquetData {
+  title: string;
+  imageUrl: string;
+  alt: string;
+  replyLabel: string;
+  replyParagraphs: string[];
+  replyClosing: string;
 }
 
 export type SoundtrackConfig =

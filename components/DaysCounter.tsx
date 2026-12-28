@@ -2,16 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 import {
-  formatCelebrationMonth,
   formatPolaroidDate,
   getRelationshipStats,
   parseLocalDate,
 } from "@/lib/dateUtils";
-import { DoodleHeart } from "@/components/icons/ScrapbookDecorations";
 
 interface DaysCounterProps {
   anniversaryDate: string;
-  variant: "hero" | "footer";
 }
 
 function subscribeNoop() {
@@ -30,7 +27,7 @@ function getServerDateKey(): null {
   return null;
 }
 
-export function DaysCounter({ anniversaryDate, variant }: DaysCounterProps) {
+export function DaysCounter({ anniversaryDate }: DaysCounterProps) {
   // Read local calendar date via useSyncExternalStore so cacheComponents prerenders deterministically.
   const todayKey = useSyncExternalStore(
     subscribeNoop,
@@ -42,44 +39,23 @@ export function DaysCounter({ anniversaryDate, variant }: DaysCounterProps) {
   const stats = todayDate
     ? getRelationshipStats(anniversaryDate, todayDate)
     : null;
-  const celebrationMonth = todayDate ? formatCelebrationMonth(todayDate) : null;
-
-  if (variant === "footer") {
-    return (
-      <p className="min-h-6 text-sm text-taupe">
-        {celebrationMonth ? (
-          <>
-            Edisi bulan{" "}
-            <span className="font-semibold text-ink">{celebrationMonth}</span>
-          </>
-        ) : (
-          <span>Menghitung bulan berjalan...</span>
-        )}
-      </p>
-    );
-  }
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      <p className="inline-flex min-h-9 items-center justify-center gap-2 font-handwriting text-[clamp(1.6rem,3.6vw,2.35rem)] leading-tight text-espresso">
-        <span>
-          {stats ? stats.subtitle : "Every month of little moments"}
-        </span>
-        <DoodleHeart className="h-5 w-5 text-ink/85" />
+      <p className="min-h-9 font-handwriting text-[clamp(1.6rem,3.6vw,2.3rem)] leading-tight text-muted">
+        {stats ? stats.subtitle : "Every month of little moments"}
       </p>
 
-      <div className="drop-shadow-[0_3px_8px_rgba(62,53,47,0.08)]">
-        <div className="torn-paper-strip inline-flex min-h-10 flex-wrap items-center justify-center gap-2 px-5 py-1.5 text-sm">
-          <span className="font-semibold text-ink">
-            {stats ? `${stats.totalDays} Days of Us` : "Menghitung hari..."}
-          </span>
-          <span aria-hidden="true" className="text-taupe">
-            /
-          </span>
-          <span className="text-taupe-deep">
-            Sejak {formatPolaroidDate(anniversaryDate)}
-          </span>
-        </div>
+      <div className="ticket-stub inline-flex min-h-10 flex-wrap items-center justify-center gap-2.5 rounded-xs border border-dashed border-caramel/40 px-5 py-1.5 text-sm shadow-[0_1px_2px_rgba(59,47,40,0.14),0_6px_14px_rgba(59,47,40,0.10),inset_0_1px_0_rgba(255,255,255,0.65)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
+        <span className="font-semibold tabular-nums text-ink">
+          {stats ? `${stats.totalDays} Hari Bersama` : "Menghitung hari..."}
+        </span>
+        <span aria-hidden="true" className="text-caramel/55">
+          /
+        </span>
+        <span className="text-memo-muted">
+          Sejak {formatPolaroidDate(anniversaryDate)}
+        </span>
       </div>
     </div>
   );

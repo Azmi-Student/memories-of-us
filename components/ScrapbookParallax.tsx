@@ -59,7 +59,10 @@ export function ScrapbookParallax({
   }, [speed]);
 
   return (
-    <div ref={ref} className={`will-change-transform ${className}`}>
+    <div
+      ref={ref}
+      className={`transition-transform duration-150 ease-out will-change-transform ${className}`}
+    >
       {children}
     </div>
   );

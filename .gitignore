@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local raw source media
+/anniv 5 bln/
+/tambahan/
+/WhatsApp Image *.jpeg
+/image.png
+/image copy.png

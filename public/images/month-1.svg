@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Placeholder Bulan 1">
-  <rect width="800" height="1000" fill="#EFE6DC"/>
-  <rect x="44" y="44" width="712" height="912" fill="none" stroke="#C7B6A6" stroke-width="2" stroke-dasharray="10 10"/>
-  <circle cx="400" cy="405" r="88" fill="#E1D3C4"/>
-  <text x="400" y="422" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#5C473C">01</text>
-  <text x="400" y="562" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#3E352F">Bulan 1 - Placeholder</text>
-  <text x="400" y="612" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#65574D">Ganti di public/images/month-1.svg</text>
-</svg>

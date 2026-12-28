@@ -24,7 +24,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Memories of Us",
   description:
-    "Scrapbook digital kenangan hubungan bergaya Warm Polaroid Collage.",
+    "Kumpulan momen kecil, foto, dan catatan kita sejak 28 Juli 2026.",
   robots: {
     index: false,
     follow: false,
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${playfairDisplay.variable} ${caveat.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen bg-cream font-sans text-ink antialiased selection:bg-blush selection:text-ink">
+      <body className="min-h-screen bg-cream font-sans text-ink antialiased selection:bg-manila selection:text-ink">
         {children}
       </body>
     </html>

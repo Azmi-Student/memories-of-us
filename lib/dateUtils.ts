@@ -66,11 +66,6 @@ export function formatIndonesianDate(isoDate: string): string {
   return `${date.getDate()} ${monthName} ${date.getFullYear()}`;
 }
 
-export function formatCelebrationMonth(now: Date): string {
-  const monthName = INDONESIAN_MONTHS[now.getMonth()] ?? "";
-  return `${monthName} ${now.getFullYear()}`;
-}
-
 export function getRelationshipStats(
   anniversaryIso: string,
   now: Date = new Date()
